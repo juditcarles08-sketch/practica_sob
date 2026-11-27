@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Date;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import jakarta.xml.bind.annotation.XmlRootElement;
 
 /**
  *
@@ -37,28 +36,29 @@ public class Prompt implements Serializable{
     
     @NotNull
     @ManyToOne
-    @Column(name="AUTOR_PROMPT")
+    @JoinColumn(name="AUTOR_PROMPT_ID", nullable=false)
     private Customer autor;
     
     @Column(name="ES_PRIVAT_PROMPT")
-    private Boolean isPrivate;
+    private boolean isPrivate;
     
     @ManyToMany(fetch=FetchType.EAGER)
     @JoinTable(
         name="ETIQUETES_PROMPT",
-        joinColumns=@JoinColumn(name="PROMPT_ID_GEN"),
-        inverseJoinColumns=@JoinColumn(name="ETIQUETA_ID_GEN")
+        joinColumns=@JoinColumn(name="PROMPT_ID"),
+        inverseJoinColumns=@JoinColumn(name="ETIQUETA_ID")
     )
     private List<Etiqueta> etiquetes = new ArrayList<>();
     
+    @ManyToMany
     @JoinTable(
         name="EINA_PROMPT",
         joinColumns=@JoinColumn(name="PROMPT_ID"),
         inverseJoinColumns=@JoinColumn(name="EINA_ID")
     )
-    private List<Eina> eina = new ArrayList<>();
+    private List<Tool> eina = new ArrayList<>();
     
-    @Column(name="NOM_CUSTOMER")
+    @Column(name="DATA_CREACIO_PROMPT")
     private Date data_creacio;
 
     //CONSTRUCTOR
@@ -121,11 +121,11 @@ public class Prompt implements Serializable{
         this.etiquetes = etiquetes;
     }
 
-    public List<Eina> getEina() {
+    public List<Tool> getEina() {
         return eina;
     }
 
-    public void setEina(List<Eina> eina) {
+    public void setEina(List<Tool> eina) {
         this.eina = eina;
     }
 

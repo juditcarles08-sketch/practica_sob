@@ -12,7 +12,8 @@ import jakarta.validation.constraints.NotNull;
  *
  * @author Usuario
  */
-public class Eina implements Serializable {
+@Entity
+public class Tool implements Serializable {
     @Id
     @SequenceGenerator(name="EINA_ID_GEN", allocationSize=1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "EINA_ID_GEN")
@@ -21,7 +22,7 @@ public class Eina implements Serializable {
     @NotNull
     private String nom;
     
-    @Column(length=1000, name="DESCRICIO_EINA")
+    @Column(length=1000, name="DESCRIPCIO_EINA")
     private String descripcio;
     
     @NotNull
@@ -33,7 +34,7 @@ public class Eina implements Serializable {
     private String codi;
     
     @Column(name="ES_PRIVAT_EINA")
-    private Boolean isPrivate;
+    private boolean isPrivate;
     
     @ManyToOne
     @JoinColumn(nullable=false, name="AUTOR_EINA_ID")
@@ -46,7 +47,7 @@ public class Eina implements Serializable {
     private Date data_creacio;
     
     //CONSTRUCTOR
-    public Eina() {
+    public Tool() {
     }
 
     public Long getId() {

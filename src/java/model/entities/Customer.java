@@ -18,8 +18,8 @@ import authn.*;
 @Entity
 public class Customer implements Serializable{
     @Id
-    @SequenceGenerator(name="CUSTOMER_ID", allocationSize=1)
-    @GeneratedValue(strategy=GenerationType.SEQUENCE, generator="CUSTOMER_ID")
+    @SequenceGenerator(name="CUSTOMER_ID_GEN", allocationSize=1)
+    @GeneratedValue(strategy=GenerationType.SEQUENCE, generator="CUSTOMER_ID_GEN")
     private Long id;
     
     @NotNull

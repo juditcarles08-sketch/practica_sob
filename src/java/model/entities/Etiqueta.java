@@ -16,7 +16,7 @@ import jakarta.validation.constraints.NotNull;
 @Entity
 public class Etiqueta implements Serializable{
     @Id
-    @SequenceGenerator(name="EIQUETA_ID_GEN", allocationSize=1)
+    @SequenceGenerator(name="ETIQUETA_ID_GEN", allocationSize=1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "ETIQUETA_ID_GEN")
     private Long id;
     
