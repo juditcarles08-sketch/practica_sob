@@ -8,12 +8,14 @@ package model.entities;
 import java.io.Serializable;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import jakarta.xml.bind.annotation.XmlRootElement;
 
 /**
  *
  * @author Usuario
  */
 @Entity
+@XmlRootElement
 public class Etiqueta implements Serializable{
     @Id
     @SequenceGenerator(name="ETIQUETA_ID_GEN", allocationSize=1)

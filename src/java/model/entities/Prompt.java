@@ -11,12 +11,14 @@ import java.util.List;
 import java.util.Date;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import jakarta.xml.bind.annotation.XmlRootElement;
 
 /**
  *
  * @author Usuario
  */
 @Entity
+@XmlRootElement
 public class Prompt implements Serializable{
     @Id
     @SequenceGenerator(name="PROMPT_ID_GEN", allocationSize=1)

@@ -9,13 +9,16 @@ package model.entities;
 import java.io.Serializable;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import jakarta.xml.bind.annotation.XmlRootElement;
 import authn.*;
+
 
 /**
  *
- * @author Usuario
+ * @author Aran del Real i Judit Carles
  */
 @Entity
+@XmlRootElement
 public class Customer implements Serializable{
     @Id
     @SequenceGenerator(name="CUSTOMER_ID_GEN", allocationSize=1)

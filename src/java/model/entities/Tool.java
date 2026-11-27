@@ -8,11 +8,14 @@ import java.io.Serializable;
 import java.util.Date;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import jakarta.xml.bind.annotation.XmlRootElement;
+
 /**
  *
  * @author Usuario
  */
 @Entity
+@XmlRootElement
 public class Tool implements Serializable {
     @Id
     @SequenceGenerator(name="EINA_ID_GEN", allocationSize=1)
