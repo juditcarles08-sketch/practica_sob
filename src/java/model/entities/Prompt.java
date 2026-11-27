@@ -44,7 +44,7 @@ public class Prompt implements Serializable{
     
     @ManyToMany(fetch=FetchType.EAGER)
     @JoinTable(
-        name="ETIQUETES_PROMPT",
+        name="ETIQUETA_PROMPT",
         joinColumns=@JoinColumn(name="PROMPT_ID"),
         inverseJoinColumns=@JoinColumn(name="ETIQUETA_ID")
     )

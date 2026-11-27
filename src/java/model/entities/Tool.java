@@ -20,6 +20,7 @@ public class Tool implements Serializable {
     private Long id;
     
     @NotNull
+    @Column(name="NOM_EINA")
     private String nom;
     
     @Column(length=1000, name="DESCRIPCIO_EINA")
@@ -50,6 +51,7 @@ public class Tool implements Serializable {
     public Tool() {
     }
 
+    //GETTERS I SETTERS
     public Long getId() {
         return id;
     }
@@ -122,6 +124,6 @@ public class Tool implements Serializable {
         this.data_creacio = data_creacio;
     }
 
-    //GETTERS I SETTERS
+    
     
 }
